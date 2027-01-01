@@ -1,0 +1,271 @@
+/* The paper color is also the lightest layer of the dithered sky. */
+:root {
+  --paper: #faf7ef;
+  --ink: #211f1a;
+  --subtle: #615d52;
+  --edge: #3028181a;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+  gap: 0.45rem;
+  min-height: 2.35rem;
+  white-space: nowrap;
+}
+
+a:focus-visible {
+  outline: 3px solid #126997;
+  outline-offset: 4px;
+}
+
+header {
+  position: sticky;
+  top: 1rem;
+  z-index: 2;
+  padding-inline: 1rem;
+  margin-top: 1rem;
+}
+
+nav {
+  max-width: 65rem;
+  margin-inline: auto;
+  padding: 0.5rem 0.6rem 0.5rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.2rem);
+  border-radius: 100px;
+  background: #fffdf8ea;
+  border: 1px solid var(--edge);
+  box-shadow: 0 6px 24px #4332180a;
+  backdrop-filter: blur(14px);
+  font-size: 0.9rem;
+  font-weight: 520;
+  color: var(--subtle);
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  gap: 0.28rem;
+  margin-right: auto;
+}
+
+.brand img {
+  background: #f0ebdd;
+  border: 1px solid var(--edge);
+  border-radius: 0.65rem;
+}
+
+.language {
+  margin-left: auto;
+  font-size: 0.85rem;
+  gap: 0.35rem;
+}
+
+nav a:not(.pill):hover { color: #11637d; }
+
+.pill {
+  border-radius: 100px;
+  font-weight: 580;
+  border: 1px solid var(--edge);
+}
+
+.primary { background: var(--ink); color: #fffefb; }
+.secondary { background: #fffdf9; }
+.download { padding-inline: 1.05rem; font-size: 0.85rem; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+section {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: clamp(7rem, 14svh, 11rem) 1.5rem clamp(2.25rem, 5svh, 4rem);
+  margin-block: auto;
+}
+
+h1 {
+  font-family: 'Iowan Old Style', 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', SimSun, Georgia, serif;
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.045em;
+  font-size: clamp(2.4rem, 4.2vw, 4.05rem);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-wrap: balance;
+  position: relative;
+}
+
+:lang(en) h1 {
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  max-width: 19ch;
+  line-height: 1.08;
+}
+
+.mascot {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 0.1em);
+  transform: rotate(6deg);
+  filter: drop-shadow(0 3px 0 #176e7924);
+}
+
+/* Only animate when the visitor also has a working pause control. */
+svg.mascot * { animation-play-state: paused; }
+main:has(.scenery button:not([hidden])[aria-pressed='false']) .mascot * {
+  animation-play-state: running;
+}
+
+p {
+  color: var(--subtle);
+  margin: 1.25rem auto 0;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.8;
+  text-wrap: balance;
+  max-width: 41rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2.1rem;
+}
+
+.actions .pill {
+  min-height: 3rem;
+  padding: 0.65rem 1.65rem;
+  font-size: 0.98rem;
+  gap: 0.65rem;
+  box-shadow: 0 4px 12px #37250d0c, 0 1px 2px #37250d09;
+}
+
+.actions .primary { box-shadow: 0 7px 20px #37250d22; }
+.primary:hover { background: #393732; }
+.secondary:hover { border-color: #b8b2a7; }
+
+.scenery {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+@supports (overflow: clip) {
+  .scenery { overflow: visible; overflow-x: clip; }
+}
+
+/* Carry the sunset across the edge without softening the pixel grid. */
+.scenery::before,
+.scenery::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.scenery::before {
+  height: clamp(3rem, 7.5vw, 7rem);
+  transform: translateY(-96%);
+  background: url('./twilight.svg') center bottom / auto 100% no-repeat;
+}
+
+.scenery::after {
+  height: clamp(12rem, 23svh, 19rem);
+  transform: translateY(-64%);
+  background:
+    radial-gradient(ellipse 48% 48% at 29% 52%, #ffb1652b, transparent),
+    radial-gradient(ellipse 46% 42% at 80% 58%, #dd98b821, transparent);
+}
+
+.harbor-art {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: min(110svh, 166vw);
+  user-select: none;
+}
+
+.harbor-art :is(img, canvas) {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.harbor-art img { display: block; }
+.harbor-art canvas { position: absolute; inset: 0; }
+
+.scenery button:not([hidden]) {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #ffffff6b;
+  border-radius: 50%;
+  background: #102343bc;
+  color: #fff;
+  cursor: pointer;
+}
+
+.scenery button:hover { background: #102343; }
+.scenery button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.scenery [aria-pressed='true'] .pause,
+.scenery [aria-pressed='false'] .play { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill { transition: transform 160ms ease, background 160ms ease; }
+  .pill:hover { transform: translateY(-2px); }
+}
+
+@media (max-width: 42rem) {
+  header { padding-inline: 0.75rem; margin-top: 0.75rem; top: 0.75rem; }
+  nav { padding: 0.4rem 0.45rem 0.4rem 0.65rem; gap: 1rem; font-size: 0.82rem; }
+  .changes { display: none; }
+  .download { padding-inline: 0.9rem; }
+  .brand { font-size: 1.05rem; }
+  .brand img { width: 28px; height: 28px; }
+  .mascot { width: 65px; height: auto; right: 3%; }
+  section { padding: 6.5rem 1.2rem 2rem; }
+  .scenery::before { background-size: 130% auto; }
+  h1 { font-size: clamp(1.85rem, 7.6vw, 2.5rem); line-height: 1.4; }
+  :lang(en) h1 { font-size: clamp(2rem, 8.1vw, 2.75rem); line-height: 1.18; }
+  p { max-width: 21rem; }
+  .actions { margin-top: 1.75rem; gap: 0.65rem; }
+  .actions .pill { padding-inline: 1.25rem; font-size: 0.92rem; }
+}
+
+@media (max-width: 23rem) {
+  nav { gap: 0.55rem; }
+  .docs { display: none; }
+  .actions .pill { padding-inline: 1rem; }
+}

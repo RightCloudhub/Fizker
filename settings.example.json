@@ -1,0 +1,28 @@
+{
+  "env": {
+    "FIZKER_BASE_URL": "http://127.0.0.1:8080"
+  },
+  "model": "sonnet",
+  "language": "Chinese",
+  "tui": "inline",
+  "reduceMotion": true,
+  "permissions": {
+    "defaultMode": "default"
+  },
+  "webSearch": {
+    "provider": "native",
+    "maxResults": 5,
+    "timeoutMs": 15000,
+    "custom": {
+      "endpoint": "http://127.0.0.1:8080/search",
+      "method": "POST",
+      "auth": "none",
+      "queryField": "query",
+      "limitField": "limit",
+      "resultsPath": "results",
+      "titleField": "title",
+      "urlField": "url",
+      "snippetField": "snippet"
+    }
+  }
+}

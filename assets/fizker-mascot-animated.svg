@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 90" width="130" height="90" shape-rendering="crispEdges" role="img" aria-label="fizker animated mascot">
+  <defs>
+    <style>
+      .mascot-upper {
+        animation: body-jump 5s steps(1, end) infinite;
+      }
+      .mascot-paws {
+        animation: paws-jump 5s steps(1, end) infinite;
+      }
+      .ear-left {
+        animation: ear-twitch-l 5s steps(1, end) infinite;
+      }
+      .ear-right {
+        animation: ear-twitch-r 5s steps(1, end) infinite;
+      }
+      .eyes-open {
+        animation: eyes-look-blink 5s steps(1, end) infinite;
+      }
+      .eyes-closed {
+        opacity: 0;
+        animation: eyes-shut 5s steps(1, end) infinite;
+      }
+      .eyes-happy {
+        opacity: 0;
+        animation: eyes-cheer 5s steps(1, end) infinite;
+      }
+      .paws-normal {
+        animation: paws-norm 5s steps(1, end) infinite;
+      }
+      .paws-tuck {
+        opacity: 0;
+        animation: paws-lift 5s steps(1, end) infinite;
+      }
+      .jump-shadow {
+        opacity: 0;
+        animation: shadow-air 5s steps(1, end) infinite;
+      }
+      .spark-main {
+        animation: spark-bounce 5s steps(1, end) infinite;
+      }
+      .spark-burst-r {
+        opacity: 0;
+        animation: burst-r 5s steps(1, end) infinite;
+      }
+      .spark-burst-l {
+        opacity: 0;
+        animation: burst-l 5s steps(1, end) infinite;
+      }
+      .spark-burst-top {
+        opacity: 0;
+        animation: burst-top 5s steps(1, end) infinite;
+      }
+
+      /* 25 frames x 200ms = 5.0s exact (4% per frame) */
+
+      /* Crouch prep + happy double jump */
+      @keyframes body-jump {
+        0%, 88%, 100% { transform: translateY(0px); }
+        64%, 76% { transform: translateY(5px); }
+        68%, 80% { transform: translateY(-10px); }
+      }
+      @keyframes paws-jump {
+        0%, 76%, 88%, 100% { transform: translateY(0px); }
+        68%, 80% { transform: translateY(-10px); }
+      }
+
+      /* Perky alternating ear twitches */
+      @keyframes ear-twitch-l {
+        0%, 36%, 56%, 100% { transform: translateY(0px); }
+        32% { transform: translateY(5px); }
+        52% { transform: translateY(10px); }
+      }
+      @keyframes ear-twitch-r {
+        0%, 48%, 60%, 100% { transform: translateY(0px); }
+        44% { transform: translateY(5px); }
+        56% { transform: translateY(10px); }
+      }
+
+      /* Blink + look left / look right */
+      @keyframes eyes-look-blink {
+        0% { opacity: 1; transform: translateX(0px); }
+        20% { opacity: 0; transform: translateX(0px); }
+        24% { opacity: 1; transform: translateX(0px); }
+        28% { opacity: 1; transform: translateX(-10px); }
+        36% { opacity: 1; transform: translateX(0px); }
+        40% { opacity: 1; transform: translateX(10px); }
+        48% { opacity: 1; transform: translateX(0px); }
+        64% { opacity: 0; transform: translateX(0px); }
+        76% { opacity: 1; transform: translateX(0px); }
+        80% { opacity: 0; transform: translateX(0px); }
+        88% { opacity: 1; transform: translateX(0px); }
+        92% { opacity: 0; transform: translateX(0px); }
+        96%, 100% { opacity: 1; transform: translateX(0px); }
+      }
+      @keyframes eyes-shut {
+        0%, 24%, 68%, 96%, 100% { opacity: 0; }
+        20%, 64%, 92% { opacity: 1; }
+      }
+      @keyframes eyes-cheer {
+        0%, 76%, 88%, 100% { opacity: 0; }
+        68%, 80% { opacity: 1; }
+      }
+
+      /* Paws tap and airborne tuck */
+      @keyframes paws-norm {
+        0%, 8%, 76%, 88%, 100% { opacity: 1; }
+        4%, 68%, 80% { opacity: 0; }
+      }
+      @keyframes paws-lift {
+        0%, 8%, 76%, 88%, 100% { opacity: 0; }
+        4%, 68%, 80% { opacity: 1; }
+      }
+      @keyframes shadow-air {
+        0%, 76%, 88%, 100% { opacity: 0; }
+        68%, 80% { opacity: 0.35; }
+      }
+
+      /* Main fizz spark bounce, peak flash, and jump burst */
+      @keyframes spark-bounce {
+        0%, 16%, 48%, 60%, 92%, 100% { transform: translateY(10px); fill: #84CC16; }
+        4%, 12%, 36%, 56%, 76%, 88% { transform: translateY(0px); fill: #A3E635; }
+        8%, 44% { transform: translateY(0px); fill: #ECFCCB; }
+        68%, 80% { transform: translateY(-10px); fill: #ECFCCB; }
+        72%, 84% { transform: translateY(-10px); fill: #A3E635; }
+      }
+      @keyframes burst-r {
+        0%, 12%, 76%, 88%, 100% { opacity: 0; }
+        8%, 68%, 80% { opacity: 1; }
+      }
+      @keyframes burst-l {
+        0%, 76%, 88%, 100% { opacity: 0; }
+        68%, 80% { opacity: 1; }
+      }
+      @keyframes burst-top {
+        0%, 76%, 88%, 100% { opacity: 0; }
+        72%, 84% { opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mascot-upper,
+        .mascot-paws,
+        .ear-left,
+        .ear-right,
+        .eyes-open,
+        .eyes-closed,
+        .eyes-happy,
+        .paws-normal,
+        .paws-tuck,
+        .jump-shadow,
+        .spark-main,
+        .spark-burst-r,
+        .spark-burst-l,
+        .spark-burst-top {
+          animation: none;
+        }
+        .spark-main { transform: translateY(0px); fill: #A3E635; }
+      }
+    </style>
+  </defs>
+
+  <!-- Ground shadow while airborne -->
+  <rect class="jump-shadow" x="35" y="78" width="50" height="4" fill="#0891B2" />
+
+  <!-- Upper body (crouches & jumps) -->
+  <g class="mascot-upper">
+    <!-- Left ear (rendered behind forehead so downward twitch masks cleanly) -->
+    <g class="ear-left">
+      <rect x="20" y="10" width="10" height="20" fill="#22D3EE" />
+      <rect x="30" y="20" width="10" height="10" fill="#A5F3FC" />
+    </g>
+
+    <!-- Right ear -->
+    <g class="ear-right">
+      <rect x="90" y="10" width="10" height="20" fill="#22D3EE" />
+      <rect x="80" y="20" width="10" height="10" fill="#A5F3FC" />
+    </g>
+
+    <!-- Cyan head & body -->
+    <g fill="#22D3EE">
+      <rect x="20" y="30" width="80" height="30" />
+      <rect x="10" y="40" width="100" height="10" />
+      <rect x="30" y="60" width="60" height="10" />
+    </g>
+
+    <!-- Muzzle highlight -->
+    <rect x="50" y="50" width="20" height="10" fill="#A5F3FC" />
+
+    <!-- Eyes: open (with look-left / look-right) -->
+    <g class="eyes-open" fill="#0B1120">
+      <rect x="30" y="40" width="10" height="10" />
+      <rect x="80" y="40" width="10" height="10" />
+    </g>
+
+    <!-- Eyes: closed blink -->
+    <g class="eyes-closed" fill="#0891B2">
+      <rect x="30" y="40" width="10" height="10" />
+      <rect x="80" y="40" width="10" height="10" />
+    </g>
+
+    <!-- Eyes: happy ^ ^ + cheek glow during cheer jump -->
+    <g class="eyes-happy">
+      <g fill="#0B1120">
+        <rect x="32" y="40" width="6" height="4" />
+        <rect x="28" y="44" width="4" height="4" />
+        <rect x="38" y="44" width="4" height="4" />
+        <rect x="82" y="40" width="6" height="4" />
+        <rect x="78" y="44" width="4" height="4" />
+        <rect x="88" y="44" width="4" height="4" />
+      </g>
+      <g fill="#BEF264">
+        <rect x="20" y="50" width="10" height="5" />
+        <rect x="90" y="50" width="10" height="5" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Paws (planted during crouch, lifted & tucked during jump) -->
+  <g class="mascot-paws" fill="#0891B2">
+    <g class="paws-normal">
+      <rect x="30" y="70" width="20" height="10" />
+      <rect x="70" y="70" width="20" height="10" />
+    </g>
+    <g class="paws-tuck">
+      <rect x="40" y="70" width="10" height="10" />
+      <rect x="70" y="70" width="10" height="10" />
+    </g>
+  </g>
+
+  <!-- Fizz sparks -->
+  <rect class="spark-main" x="110" y="10" width="10" height="10" fill="#A3E635" />
+  <rect class="spark-burst-r" x="120" y="20" width="6" height="6" fill="#67E8F9" />
+  <rect class="spark-burst-l" x="4" y="16" width="6" height="6" fill="#A3E635" />
+  <rect class="spark-burst-top" x="12" y="4" width="4" height="4" fill="#ECFCCB" />
+</svg>

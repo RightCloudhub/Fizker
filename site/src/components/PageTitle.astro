@@ -1,0 +1,35 @@
+---
+import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { Icon } from '@astrojs/starlight/components';
+
+const { entry, lang, id } = Astro.locals.starlightRoute;
+const english = lang === 'en';
+const home = id === 'guide' || id === 'en/guide';
+const label = home ? (english ? 'Get started' : '入门') : (english ? 'Guides' : '使用指南');
+---
+
+{entry.id !== '404' && <p class="section-label"><Icon name="open-book" size="1rem" />{label}</p>}
+<DefaultPageTitle />
+{entry.data.description && <p class="page-intro">{entry.data.description}</p>}
+
+<style>
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-sm);
+    font-weight: 650;
+  }
+
+  .section-label + :global(h1#_top) {
+    margin-top: 0.65rem;
+  }
+
+  .page-intro {
+    margin-top: 0.65rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-lg);
+    line-height: 1.6;
+  }
+</style>

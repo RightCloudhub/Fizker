@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 36" shape-rendering="crispEdges" fill="none">
+  <!-- Reflected light from the western sky and the beacon. -->
+  <path fill="#efa073" d="M60 15h1v2h2v1h-2v2h-1v-2h-2v-1h2zM142 25h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/>
+  <path fill="#cd94ad" d="M362 10h1v2h2v1h-2v2h-1v-2h-2v-1h2zM407 24h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/>
+  <path fill="#e7ab95" d="M31 29h1v1h-1zM51 23h1v1h-1zM66 24h1v1h-1zM73 21h1v1h-1zM100 30h1v1h-1zM121 27h1v1h-1zM147 32h1v1h-1zM185 31h1v1h-1zM269 29h1v1h-1zM324 26h1v1h-1zM343 23h1v1h-1zM354 18h1v1h-1zM379 24h1v1h-1zM431 22h1v1h-1zM465 30h1v1h-1z"/>
+  <path fill="#f4cdb5" d="M6 31h2v1H6zM46 28h2v1h-2zM87 26h2v1h-2zM153 29h1v1h-1zM177 34h2v1h-2zM225 33h1v1h-1zM279 32h1v1h-1zM305 30h2v1h-2zM337 31h1v1h-1zM369 22h1v1h-1zM401 30h2v1h-2zM410 19h1v1h-1zM445 25h2v1h-2z"/>
+</svg>

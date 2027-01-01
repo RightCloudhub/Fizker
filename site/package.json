@@ -1,0 +1,24 @@
+{
+  "name": "fizker-docs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "node scripts/stage-content.mjs && node scripts/astro.mjs dev",
+    "build": "node scripts/stage-content.mjs && node scripts/astro.mjs build",
+    "preview": "node scripts/astro.mjs preview",
+    "test": "node --test test/*.check.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.4",
+    "unist-util-visit": "5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

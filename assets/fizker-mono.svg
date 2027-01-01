@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="fizker monochrome mark">
+  <defs>
+    <style>
+      .mark {
+        fill: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        .mark {
+          fill: #F8FAFC;
+        }
+      }
+    </style>
+  </defs>
+  <g class="mark">
+    <!-- Unified F -->
+    <path d="M 43 34 L 95 34 L 93 46 L 55 46 L 53 58 L 78 58 L 76 70 L 51 70 L 47 94 L 33 94 Z" />
+    <!-- CLI underscore cursor -->
+    <path d="M 61 82 L 87 82 L 85 94 L 59 94 Z" />
+    <!-- Fizz 4-point spark -->
+    <path d="M 90 57 Q 90 64 97 64 Q 90 64 90 71 Q 90 64 83 64 Q 90 64 90 57 Z" />
+  </g>
+</svg>

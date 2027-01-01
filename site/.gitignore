@@ -1,0 +1,5 @@
+/.astro/
+/src/content/docs/
+/public/favicon.svg
+/playwright-report/
+/test-results/
