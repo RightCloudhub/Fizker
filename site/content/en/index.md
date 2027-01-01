@@ -37,7 +37,7 @@ bun run build
 ./dist/cli.js --version
 ```
 
-The current version should print `0.1.6 (Fizker)`. If `fizker --version` and `./dist/cli.js --version` differ, run `command -v fizker` to check which file your shell is using.
+The current version should print `0.2.0 (Fizker)`. If `fizker --version` and `./dist/cli.js --version` differ, run `command -v fizker` to check which file your shell is using.
 
 On macOS or Linux, you can link the CLI into your personal executable directory. These commands will not overwrite an existing `fizker` at the link location:
 

@@ -46,7 +46,7 @@ bun run build
 ./dist/cli.js --version
 ```
 
-当前版本应输出 `0.1.6 (Fizker)`。如果 `fizker --version` 显示的版本与 `./dist/cli.js --version` 不同，用 `command -v fizker` 检查终端实际调用的文件。
+当前版本应输出 `0.2.0 (Fizker)`。如果 `fizker --version` 显示的版本与 `./dist/cli.js --version` 不同，用 `command -v fizker` 检查终端实际调用的文件。
 
 在 macOS 或 Linux 上，可以把命令链接到个人可执行目录。以下命令不会替换已有的 `fizker`：
 

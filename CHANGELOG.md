@@ -2,7 +2,19 @@
 
 All notable changes to Fizker CLI are documented in this file.
 
-## [Unreleased]
+## [0.2.0] - 2027-01-01
+
+### Public releases and documentation
+- Publish native binaries for Linux x64/arm64, macOS x64/arm64 and Windows x64 to [RightCloudhub/Fizker Releases](https://github.com/RightCloudhub/Fizker/releases), with SHA-256 checksums, an update manifest and installation scripts.
+- Native installs and automatic updates use the public release repository; CLI source and binary builds remain in the source repository.
+- Host the bilingual website and usage guides at [rightcloudhub.github.io/Fizker](https://rightcloudhub.github.io/Fizker/), maintained independently in the public repository.
+
+### Model switching
+- Keep recently used model IDs separately for each endpoint, including Vertex model history.
+- Cancel pending model switches when the selection changes or the dialog closes.
+
+### Initial messages
+- Process a second queued initial message after a fast model turn without waiting for a timer or another loading-state change.
 
 ### Model endpoints
 - Fixed direct model requests ignoring `FIZKER_BASE_URL`. Setting it alone now works, while `ANTHROPIC_BASE_URL` remains supported and managed endpoint settings retain priority.
